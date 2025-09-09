@@ -2,13 +2,13 @@
   <div class="flex flex-col justify-center pt-20 px-5">
     <BackButton class="mb-5" />
     <ModelForm
-      :title="$t('Category')" 
+      :title="$t('Category')"
       :collapsible="true"
       :service="CategoryService"
       :rules="rules"
       :editable="canEdit"
       :default="defaultData"
-			:nestedFields="nestedFields"
+      :nestedFields="nestedFields"
     >
       <template #default="scope">
         <div class="flex flex-col gap-2">
@@ -46,30 +46,42 @@
 </template>
 
 <script setup>
-import { useLocaleStore } from '@/stores/locale';
+import { useLocaleStore } from "@/stores/locale";
 import CategoryService from "@/services/websites/category";
 import { useOauthStore } from "@/stores/oauth";
 import { useI18n } from "vue-i18n";
 import { computed } from "vue";
 
 const props = defineProps({
-	defaultData: {
-		type: Object,
-		default: null
-	},
+  defaultData: {
+    type: Object,
+    default: null,
+  },
 });
 
+const emit = defineEmits(["saved", "cancelled"]);
+
 const { t } = useI18n();
-const nestedFields = ['name', "name.translates"];
+const nestedFields = ["name", "name.translates"];
 const localeStore = useLocaleStore();
 const oauthStore = useOauthStore();
 const rules = {
   name: [
-    { required: true, message: t('validate_error_required'), trigger: 'blur' }
-  ]
+    { required: true, message: t("validate_error_required"), trigger: "blur" },
+  ],
 };
 
 const canEdit = computed(() => {
   return oauthStore.hasOneOfScopes(["websites:sites:edit"]);
 });
+
+// Handle save success
+const onSaveSuccess = () => {
+  emit("saved");
+};
+
+// Handle cancel
+const onCancel = () => {
+  emit("cancelled");
+};
 </script>

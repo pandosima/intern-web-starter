@@ -3,6 +3,7 @@ venv
 *.pyc
 dist
 .env
+.DS_Store
 /docker-compose.yml
 /demo
 docker.env
