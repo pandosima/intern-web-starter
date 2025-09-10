@@ -12,11 +12,36 @@ from firebase_admin import credentials, messaging
 from django.shortcuts import get_object_or_404
 from django.core.files import File
 
-# Initialize the Firebase Admin SDK
-credential_file = join(settings.BASE_DIR, "firebase",
-                       "credentials", "serviceAccountKey.json")
-cred = credentials.Certificate(credential_file)
-firebase_admin.initialize_app(cred)
+# Firebase Admin SDK - lazy initialization to avoid crashing when credentials are missing
+credential_file = join(
+    settings.BASE_DIR,
+    "firebase",
+    "credentials",
+    "serviceAccountKey.json",
+)
+
+
+def initialize_firebase_if_needed() -> bool:
+    """
+    Initialize Firebase app once if credentials file exists.
+    Returns True if initialized or already initialized, False otherwise.
+    """
+    try:
+        # If already initialized, nothing to do
+        if getattr(firebase_admin, "_apps", None):
+            if len(firebase_admin._apps) > 0:  # type: ignore[attr-defined]
+                return True
+
+        if not os.path.exists(credential_file):
+            # Credentials are optional for local dev; defer messaging usage
+            return False
+
+        cred = credentials.Certificate(credential_file)
+        firebase_admin.initialize_app(cred)
+        return True
+    except Exception:
+        # Swallow init errors for non-Firebase code paths
+        return False
 
 
 class CloudMessageService(BaseService):
@@ -105,6 +130,10 @@ class CloudMessageService(BaseService):
             )
         ) if image_url else None
 
+        # Ensure Firebase is available before attempting to send
+        if not initialize_firebase_if_needed():
+            return "Firebase is not configured (missing credentials)."
+
         # Create the message payload
         message = messaging.MulticastMessage(
             tokens=user_tokens,
@@ -118,8 +147,7 @@ class CloudMessageService(BaseService):
 
         # Send the message
         response = messaging.send_each_for_multicast(multicast_message=message)
-        success_message = f'{
-            response.success_count} messages were sent successfully'
+        success_message = f"{response.success_count} messages were sent successfully"
         print(success_message)
 
         return success_message

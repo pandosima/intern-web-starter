@@ -19,6 +19,7 @@ We publish this repository to help students, who wisht to join Pandosima's inter
     * Turn on [2-Steps Verification](https://support.google.com/accounts/answer/185839) for your account
     * Create an [App Passwords](https://support.google.com/mail/answer/185833) for your mailing service
     * Remember [SMTP setup options](https://support.google.com/a/answer/176600?hl=en#zippy=%2Cuse-the-restricted-gmail-smtp-server%2Cuse-the-gmail-smtp-server) to fill in `backend/config.env` later.
+# aiem cmik peob mczz
 
 ## Install dependencies
 
@@ -100,7 +101,7 @@ python manage.py collectstatic --settings=core.settings.base
 ### Run
 From the [backend](backend) folder, runt this command:
 ```
-python manage.py runserve
+python manage.py runserver
 ```
 You can also open the project with Visual Studio Code, Open the `Run and Debug tab` and run the config `Run Dev`
 

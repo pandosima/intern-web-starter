@@ -178,6 +178,8 @@ OTP_TOTP_SYNC = (
 )
 
 # OpenSearch
+# Allow disabling OpenSearch completely for local/dev without the service
+DISABLE_OPENSEARCH = env.bool("DISABLE_OPENSEARCH", default=True)
 OPEN_SEARCH_HOST = (
     os.environ["OPEN_SEARCH_HOST"]
     if "OPEN_SEARCH_HOST" in os.environ
@@ -213,23 +215,25 @@ OPEN_SEARCH_TIMEOUT = (
     if "OPEN_SEARCH_TIMEOUT" in os.environ
     else env.int("OPEN_SEARCH_TIMEOUT", default=120)
 )
-OPENSEARCH_DSL = {
-    'default': {
-        'hosts': 'localhost:9200',
-        'http_auth': (OPEN_SEARCH_USER, OPEN_SEARCH_PASSWORD),
-        'use_ssl': True,
-        'verify_certs': False
-    },
-    'secure': {
-        'hosts': [{
-            "scheme": OPEN_SEARCH_SECURE_SCHEME,
-            "host": OPEN_SEARCH_SECURE_HOST,
-            "port": OPEN_SEARCH_SECURE_PORT
-        }],
-        'http_auth': (OPEN_SEARCH_USER, OPEN_SEARCH_PASSWORD),
-        'timeout': OPEN_SEARCH_TIMEOUT,
+OPENSEARCH_DSL = {}
+if not DISABLE_OPENSEARCH:
+    OPENSEARCH_DSL = {
+        'default': {
+            'hosts': 'localhost:9200',
+            'http_auth': (OPEN_SEARCH_USER, OPEN_SEARCH_PASSWORD),
+            'use_ssl': True,
+            'verify_certs': False
+        },
+        'secure': {
+            'hosts': [{
+                "scheme": OPEN_SEARCH_SECURE_SCHEME,
+                "host": OPEN_SEARCH_SECURE_HOST,
+                "port": OPEN_SEARCH_SECURE_PORT
+            }],
+            'http_auth': (OPEN_SEARCH_USER, OPEN_SEARCH_PASSWORD),
+            'timeout': OPEN_SEARCH_TIMEOUT,
+        }
     }
-}
 
 # NLP
 RASA_ENDPOINT = (
@@ -257,7 +261,7 @@ INSTALLED_APPS = [
     'oauth2_provider',
     'rest_framework_api_key',
     'otp',
-    'django_opensearch_dsl',
+    # Include OpenSearch only when enabled
     'businesses',
     'hr',
 	'knowledge',

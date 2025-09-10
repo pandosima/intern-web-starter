@@ -12,9 +12,9 @@
                 </div>
             </LoginForm>
         </div>
-        <div v-else class="absolute w-full">
+        <div v-else class="w-full">
             <TopbarNav />
-            <div class="flex flex-row">
+            <div class="flex flex-row pt-14">
                 <aside>
                     <Sidebar>
                         <template #header>
