@@ -14,7 +14,13 @@
         </div>
         <div v-else class="absolute w-full">
             <TopbarNav />
-            <div class="flex flex-row">
+            <!-- 
+                FIX: THÊM `pt-16` VÀO ĐÂY
+                Class này sẽ tạo một khoảng trống 64px ở trên cùng của khối div này,
+                đẩy toàn bộ nội dung (sidebar và slot) xuống dưới Topbar.
+                Nếu Topbar của bạn cao hơn, bạn có thể tăng giá trị (ví dụ: pt-20).
+            -->
+            <div class="flex flex-row pt-16">
                 <aside>
                     <Sidebar>
                         <template #header>
@@ -49,8 +55,8 @@
         </div>
     </div>
 </template>
-
 <script setup>
+// PHẦN SCRIPT CỦA BẠN GIỮ NGUYÊN, KHÔNG CẦN THAY ĐỔI
 import AmozLogo from "/assets/icons/Logo.svg";
 import IconWebsite from "~/assets/icons/website.svg";
 import IconDashboard from "~/assets/icons/dashboard.svg";
