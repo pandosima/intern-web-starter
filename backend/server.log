@@ -1,0 +1,93 @@
+Watching for file changes with StatReloader
+System check identified some issues:
+
+WARNINGS:
+?: (staticfiles.W004) The directory '/Users/nguyen/Downloads/CDCN/intern-web-starter/admin/assets' in the STATICFILES_DIRS setting does not exist.
+?: (staticfiles.W004) The directory '/Users/nguyen/Downloads/CDCN/intern-web-starter/backend/client-sites/static' in the STATICFILES_DIRS setting does not exist.
+?: (urls.W002) Your URL pattern '/<name>' [name='constant_detail'] has a route beginning with a '/'. Remove this slash as it is unnecessary. If this pattern is targeted in an include(), ensure the include() pattern has a trailing '/'.
+?: (urls.W002) Your URL pattern '/<name>' [name='constant_detail'] has a route beginning with a '/'. Remove this slash as it is unnecessary. If this pattern is targeted in an include(), ensure the include() pattern has a trailing '/'.
+businesses.Employee.roles: (fields.W340) null has no effect on ManyToManyField.
+ecommerce.District.mapping: (fields.W340) null has no effect on ManyToManyField.
+ecommerce.Product.categories: (fields.W340) null has no effect on ManyToManyField.
+ecommerce.Promotion.products: (fields.W340) null has no effect on ManyToManyField.
+ecommerce.Province.mapping: (fields.W340) null has no effect on ManyToManyField.
+ecommerce.Ward.mapping: (fields.W340) null has no effect on ManyToManyField.
+hr.Title.employees: (fields.W340) null has no effect on ManyToManyField.
+hr.Unit.members: (fields.W340) null has no effect on ManyToManyField.
+knowledge.Namespace.members: (fields.W340) null has no effect on ManyToManyField.
+otp.EmailOTPDevice.users: (fields.W340) null has no effect on ManyToManyField.
+otp.HOTPDevice.users: (fields.W340) null has no effect on ManyToManyField.
+otp.PhoneOTPDevice.users: (fields.W340) null has no effect on ManyToManyField.
+va.Utterance.entities: (fields.W340) null has no effect on ManyToManyField.
+websites.Article.categories: (fields.W340) null has no effect on ManyToManyField.
+websites.Article.sites: (fields.W340) null has no effect on ManyToManyField.
+websites.Section.articles: (fields.W340) null has no effect on ManyToManyField.
+
+System check identified 20 issues (0 silenced).
+Internal Server Error: /hr/test/employees/
+Traceback (most recent call last):
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/defaulttags.py", line 1034, in find_library
+    return parser.libraries[name]
+           ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'django_vite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/utils/decorators.py", line 188, in _view_wrapper
+    result = _process_exception(request, e)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/utils/decorators.py", line 186, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/backend/core/views/single_page.py", line 81, in single_page_view
+    return render(request, "domain_not_found.html")
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/backends/django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/base.py", line 196, in compile_nodelist
+    return parser.parse()
+           ~~~~~~~~~~~~^^
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/base.py", line 510, in parse
+    raise self.error(token, e)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/defaulttags.py", line 1096, in load
+    lib = find_library(parser, name)
+  File "/Users/nguyen/Downloads/CDCN/intern-web-starter/.venv/lib/python3.13/site-packages/django/template/defaulttags.py", line 1036, in find_library
+    raise TemplateSyntaxError(
+    ...<5 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: 'django_vite' is not a registered tag library. Must be one of:
+cache
+i18n
+l10n
+rest_framework
+static
+tz
+[11/Sep/2025 10:41:14] "GET /hr/test/employees/ HTTP/1.1" 500 183361

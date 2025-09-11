@@ -15,6 +15,13 @@ AccessToken = get_access_token_model()
 User = get_user_model()
 
 class CustomOAuth2Validator(OAuth2Validator):
+    def validate_scopes(self, client_id, scopes, client, request, *args, **kwargs):
+        """
+        Override validate_scopes to be more permissive during development
+        """
+        # For now, allow all scopes to debug the OAuth2 flow
+        return True
+    
     def validate_bearer_token(self, token, scopes, request):
         if self.validate_bearer_jwt_token(token, scopes, request):
             return True

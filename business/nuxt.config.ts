@@ -29,8 +29,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBase: 'http://localhost:8008/api/v1',
-      defaultHost: 'http://localhost:8008'
+      apiBase: 'http://127.0.0.1:8000/api/v1',
+      defaultHost: 'http://127.0.0.1:8000'
     }
   },
 
