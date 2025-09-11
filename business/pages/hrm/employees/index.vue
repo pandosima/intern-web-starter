@@ -20,6 +20,13 @@
                 {{ formatDate(scope.row.date_of_birth) }}
                 </template>
             </el-table-column>
+            <el-table-column :label="$t('actions')" width="160" fixed="right">
+                <template #default="scope">
+                    <NuxtLink :to="`/hrm/contracts?employee=${scope.row.id}`" class="text-blue-600 hover:underline">
+                        {{ $t('create') }} {{ $t('contract') }}
+                    </NuxtLink>
+                </template>
+            </el-table-column>
         </PaginationTable>
     </div>
 </template>

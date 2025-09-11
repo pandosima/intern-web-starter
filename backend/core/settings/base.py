@@ -105,23 +105,19 @@ DOCS_HOST = (
     else env.str("DOCS_HOST", default="127.0.0.1:8009")
 )
 
-CORS_ALLOW_ALL_ORIGINS = env.bool("CORS_ALLOW_ALL_ORIGINS", default=True)
-CORS_ALLOWED_ORIGINS = env.list(
-    "CORS_ALLOWED_ORIGINS",
-    default=[
-        f'http://{DEFAULT_HOST}',
-        f'https://{DEFAULT_HOST}',
-        f'http://{BUSINESS_HOST}',
-        f'https://{BUSINESS_HOST}',
-        f'http://{DOCS_HOST}',
-        f'https://{DOCS_HOST}'
-    ],
-)
-if BUSINESS_FRONTEND_DEV_MODE:
-    CORS_ALLOWED_ORIGINS += [f'http://localhost:3008']
-
-if DOCS_FRONTEND_DEV_MODE:
-    CORS_ALLOWED_ORIGINS += [f'http://localhost:3009']
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:8008',
+    'http://127.0.0.1:8008',
+    'http://localhost:8009',
+    'http://127.0.0.1:8009',
+    'http://localhost:3008',
+    'http://127.0.0.1:3008',
+    'http://localhost:3009',
+    'http://127.0.0.1:3009',
+]
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_ALL_HEADERS = True
 
 CORS_EXPOSE_HEADERS = [
     'filename',
