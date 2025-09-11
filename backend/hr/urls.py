@@ -8,7 +8,8 @@ from .views import (
     HolidayViewSet,
     WorkSessionViewSet,
     UnitViewSet,
-    UnitTypeViewSet
+    UnitTypeViewSet,
+    ContractViewSet,
 )
 
 app_name = "hr"

@@ -81,3 +81,7 @@ class UnitTreeSerializer(serializers.ModelSerializer):
             'units': {'required': False},
         }
 
+class UnitShortSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Unit
+        fields = ["id", "name"]   # chỉ lấy id và tên cho gọ
