@@ -15,8 +15,10 @@ from django.core.files import File
 # Initialize the Firebase Admin SDK
 credential_file = join(settings.BASE_DIR, "firebase",
                        "credentials", "serviceAccountKey.json")
-cred = credentials.Certificate(credential_file)
-firebase_admin.initialize_app(cred)
+# Only initialize firebase when credential file exists (avoid breaking migrations in dev)
+if os.path.exists(credential_file):
+    cred = credentials.Certificate(credential_file)
+    firebase_admin.initialize_app(cred)
 
 
 class CloudMessageService(BaseService):

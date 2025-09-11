@@ -10,6 +10,7 @@ from .views import (
     UnitViewSet,
     UnitTypeViewSet
 )
+from .views.contract import ContractViewSet
 
 app_name = "hr"
 router = routers.MutipleUpdateRouter(trailing_slash=False)
@@ -18,6 +19,7 @@ router.register(r'groups', GroupViewSet, basename="groups")
 router.register(r'offices', OfficeViewSet, basename="offices")
 router.register(r'units', UnitViewSet, basename="units")
 router.register(r'unit-types', UnitTypeViewSet, basename="unit-types")
+router.register(r'contracts', ContractViewSet, basename="contracts")
 
 group_router = routers.NestedMutipleUpdateRouter(router, r'groups', lookup='group')
 group_router.register(r'offices', OfficeViewSet, basename="offices")

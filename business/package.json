@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@headlessui/vue": "^1.7.22",
+    "@heroicons/vue": "^2.2.0",
     "@mdi/js": "^7.4.47",
     "@mhsdesign/jit-browser-tailwindcss": "^0.4.2",
     "@nuxtjs/i18n": "^9.3.1",

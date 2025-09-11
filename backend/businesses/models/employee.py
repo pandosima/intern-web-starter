@@ -29,6 +29,7 @@ class Employee(TimeStampedModel):
 
     class Meta:
         db_table = "employees"
+        ordering = ["-created_at", "-id"]
 
     @property
     def photo_value(self):

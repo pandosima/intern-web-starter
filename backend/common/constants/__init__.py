@@ -7,3 +7,4 @@ from .language import Language
 from .http import Http
 from .message import ResponseMessages
 from .work_day import WorkDay
+from .contract_status import ContractStatus, ContractType
