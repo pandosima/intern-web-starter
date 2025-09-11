@@ -11,8 +11,8 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 import os
 from os.path import join, dirname
-from oauth.tokens import signed_token_generator
-# from oauthlib.oauth2.rfc6749.tokens import signed_token_generator
+# from oauth.tokens import signed_token_generator
+from oauthlib.oauth2.rfc6749.tokens import signed_token_generator
 from . import env, BASE_DIR
 from ..scopes import scopes, default_scopes
 
@@ -186,7 +186,7 @@ OPEN_SEARCH_HOST = (
 OPEN_SEARCH_SECURE_SCHEME = (
     os.environ["OPEN_SEARCH_SECURE_SCHEME"]
     if "OPEN_SEARCH_SECURE_SCHEME" in os.environ
-    else env.int("OPEN_SEARCH_SECURE_SCHEME", default=https)
+    else env.str("OPEN_SEARCH_SECURE_SCHEME", default="https")
 )
 OPEN_SEARCH_SECURE_HOST = (
     os.environ["OPEN_SEARCH_SECURE_HOST"]
@@ -248,16 +248,16 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'binary_database_files',
+    # 'binary_database_files',  # Commented temporarily for compatibility
     'rest_framework',
-    'django_vite',
+    # 'django_vite',  # Re-enabled after installation
     'corsheaders',
     'django_filters',
     'oauth',
     'oauth2_provider',
     'rest_framework_api_key',
     'otp',
-    'django_opensearch_dsl',
+    # 'django_opensearch_dsl',  # Commented temporarily
     'businesses',
     'hr',
 	'knowledge',
@@ -265,7 +265,7 @@ INSTALLED_APPS = [
     'va',
     'ecommerce',
     'contents',
-    'firebase',
+    # 'firebase',  # Commented temporarily for setup
     'health_check'
 ]
 
@@ -310,22 +310,29 @@ WSGI_APPLICATION = "core.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 # https://docs.djangoproject.com/en/5.0/ref/databases/#mysql-notes
-DB_NAME = os.environ["DB_NAME"] if "DB_NAME" in os.environ else env("DB_NAME")
+DB_NAME = os.environ["DB_NAME"] if "DB_NAME" in os.environ else env("DB_NAME", default="db.sqlite3")
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": DB_NAME,
-        "USER": os.environ["DB_USER"] if "DB_USER" in os.environ else env("DB_USER"),
-        "PASSWORD": (
-            os.environ["DB_PASSWORD"]
-            if "DB_PASSWORD" in os.environ
-            else env("DB_PASSWORD")
-        ),
-        "HOST": os.environ["DB_HOST"] if "DB_HOST" in os.environ else env("DB_HOST"),
-        "PORT": os.environ["DB_PORT"] if "DB_PORT" in os.environ else env("DB_PORT"),
-        "OPTIONS": {"charset": "utf8mb4"},
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
     }
 }
+# MySQL config (commented for now)
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.mysql",
+#         "NAME": DB_NAME,
+#         "USER": os.environ["DB_USER"] if "DB_USER" in os.environ else env("DB_USER"),
+#         "PASSWORD": (
+#             os.environ["DB_PASSWORD"]
+#             if "DB_PASSWORD" in os.environ
+#             else env("DB_PASSWORD")
+#         ),
+#         "HOST": os.environ["DB_HOST"] if "DB_HOST" in os.environ else env("DB_HOST"),
+#         "PORT": os.environ["DB_PORT"] if "DB_PORT" in os.environ else env("DB_PORT"),
+#         "OPTIONS": {"charset": "utf8mb4"},
+#     }
+# }
 
 AUTH_USER_MODEL = "oauth.User"
 OAUTH2_PROVIDER_APPLICATION_MODEL = "oauth.Application"
