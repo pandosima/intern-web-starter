@@ -13,10 +13,11 @@ from django.shortcuts import get_object_or_404
 from django.core.files import File
 
 # Initialize the Firebase Admin SDK
-credential_file = join(settings.BASE_DIR, "firebase",
-                       "credentials", "serviceAccountKey.json")
-cred = credentials.Certificate(credential_file)
-firebase_admin.initialize_app(cred)
+def get_firebase_app():
+    if not firebase_admin._apps:
+        cred = credentials.Certificate("backend/firebase/credentials/serviceAccountKey.json")
+        return firebase_admin.initialize_app(cred)
+    return firebase_admin.get_app()
 
 
 class CloudMessageService(BaseService):
