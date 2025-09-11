@@ -1,3 +1,4 @@
+# ./backend/clean_migrations.py
 import os
 import argparse
 import shutil

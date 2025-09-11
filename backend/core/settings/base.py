@@ -248,7 +248,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'binary_database_files',
+    # 'binary_database_files',
     'rest_framework',
     'django_vite',
     'corsheaders',
