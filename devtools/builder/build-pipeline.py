@@ -46,6 +46,7 @@ def get_auth(backend_url, username, password):
     try:
         if backend_url is not None and backend_url != "" and password is not None and password != "":
             url = f"{backend_url}/api/v1/employees/login"
+            print("Hello, world", url, username, password)
             payload = { "username": username, "password": password }
             response = requests.post(url=url, data=payload)
             response.raise_for_status() ## raise exception if response code is not 200
