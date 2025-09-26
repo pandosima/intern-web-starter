@@ -500,4 +500,45 @@ const en = {
     Copyright: "© Copyright 2025 - Pandosima Co.,Ltd. All Rights Reserved."
 }
 
+<<<<<<< Updated upstream
 export default en;
+=======
+  // Article Categories
+  "Article Categories": "Article Categories",
+  "Manage article categories for your websites":
+    "Manage article categories for your websites",
+  "New Category": "New Category",
+  "Edit Category": "Edit Category",
+  "Create Category": "Create Category",
+  "No name": "No name",
+  "No slug": "No slug",
+  "No description": "No description",
+  "Category updated successfully": "Category updated successfully",
+  "Category created successfully": "Category created successfully",
+  "Failed to load category": "Failed to load category",
+  "Failed to update category": "Failed to update category",
+  "Failed to create category": "Failed to create category",
+
+  // HRM Dashboard
+  "HRM Dashboard": "HRM Dashboard",
+  "Overview of your human resources management":
+    "Overview of your human resources management",
+  "Total Employees": "Total Employees",
+  "Active Contracts": "Active Contracts",
+  Departments: "Departments",
+  "New This Month": "New This Month",
+  "Recent Activities": "Recent Activities",
+  "View All": "View All",
+  "No recent activities": "No recent activities",
+  "Quick Actions": "Quick Actions",
+  "Add Employee": "Add Employee",
+  "View Contracts": "View Contracts",
+  "Organization Chart": "Organization Chart",
+  "HR Reports": "HR Reports",
+  "New employee John Doe added": "New employee John Doe added",
+  "Contract updated for Jane Smith": "Contract updated for Jane Smith",
+  "New department Marketing created": "New department Marketing created",
+};
+
+export default en;
+>>>>>>> Stashed changes
