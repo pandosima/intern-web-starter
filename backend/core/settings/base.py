@@ -257,7 +257,7 @@ INSTALLED_APPS = [
     'oauth2_provider',
     'rest_framework_api_key',
     'otp',
-    'django_opensearch_dsl',
+    # 'django_opensearch_dsl',  # Temporarily disabled - OpenSearch not running
     'businesses',
     'hr',
 	'knowledge',
@@ -265,7 +265,7 @@ INSTALLED_APPS = [
     'va',
     'ecommerce',
     'contents',
-    'firebase',
+    # 'firebase',  # Temporarily commented out
     'health_check'
 ]
 
@@ -310,6 +310,11 @@ WSGI_APPLICATION = "core.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 # https://docs.djangoproject.com/en/5.0/ref/databases/#mysql-notes
+
+# Use PyMySQL instead of mysqlclient to avoid authentication plugin issues
+import pymysql
+pymysql.install_as_MySQLdb()
+
 DB_NAME = os.environ["DB_NAME"] if "DB_NAME" in os.environ else env("DB_NAME")
 DATABASES = {
     "default": {
@@ -323,7 +328,10 @@ DATABASES = {
         ),
         "HOST": os.environ["DB_HOST"] if "DB_HOST" in os.environ else env("DB_HOST"),
         "PORT": os.environ["DB_PORT"] if "DB_PORT" in os.environ else env("DB_PORT"),
-        "OPTIONS": {"charset": "utf8mb4"},
+        "OPTIONS": {
+            "charset": "utf8mb4",
+            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 
